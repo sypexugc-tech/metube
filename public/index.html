@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeTube — Видеохостинг</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-left">
+            <a href="#" class="logo" onclick="goHome()">
+                <div class="logo-icon">▶</div>
+                <span class="logo-text">Me<span class="logo-highlight">Tube</span></span>
+            </a>
+        </div>
+        <div class="header-center">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск видео..." onkeypress="if(event.key==='Enter')searchVideos()">
+                <button class="search-btn" onclick="searchVideos()">🔍</button>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="upload-btn" onclick="openUploadModal()">
+                <span class="upload-icon">⬆</span> Загрузить
+            </button>
+        </div>
+    </header>
+
+    <!-- Главная страница -->
+    <main class="main-content" id="homePage">
+        <div class="section-header">
+            <h2 class="section-title">🕐 Недавние видео</h2>
+        </div>
+        <div class="video-grid" id="videoGrid">
+            <!-- Видео карточки будут здесь -->
+        </div>
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <div class="empty-icon">🎬</div>
+            <h3>Пока нет видео</h3>
+            <p>Будьте первым! Загрузите видео и поделитесь им со всеми.</p>
+            <button class="upload-btn-big" onclick="openUploadModal()">Загрузить видео</button>
+        </div>
+    </main>
+
+    <!-- Страница просмотра видео -->
+    <main class="main-content" id="watchPage" style="display:none;">
+        <div class="watch-container">
+            <div class="video-player-wrapper">
+                <video id="videoPlayer" controls></video>
+            </div>
+            <div class="video-info-section">
+                <h1 class="video-title" id="videoTitle"></h1>
+                <div class="video-meta-row">
+                    <div class="video-meta-left">
+                        <span class="video-author" id="videoAuthor"></span>
+                        <span class="video-stats">
+                            <span id="videoViews"></span> просмотров • <span id="videoDate"></span>
+                        </span>
+                    </div>
+                    <div class="video-actions">
+                        <button class="action-btn like-btn" id="likeBtn" onclick="likeVideo()">
+                            👍 <span id="likeCount">0</span>
+                        </button>
+                        <button class="action-btn dislike-btn" id="dislikeBtn" onclick="dislikeVideo()">
+                            👎 <span id="dislikeCount">0</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="video-description" id="videoDescription"></div>
+            </div>
+
+            <!-- Комментарии -->
+            <div class="comments-section">
+                <h3 class="comments-title">💬 Комментарии (<span id="commentCount">0</span>)</h3>
+                <div class="comment-form">
+                    <input type="text" id="commentNickname" placeholder="Ваш ник (необязательно)" maxlength="30">
+                    <textarea id="commentText" placeholder="Напишите комментарий..." maxlength="1000"></textarea>
+                    <button class="comment-submit-btn" onclick="submitComment()">Отправить</button>
+                </div>
+                <div class="comments-list" id="commentsList">
+                    <!-- Комментарии будут здесь -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно загрузки -->
+    <div class="modal-overlay" id="uploadModal" style="display:none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>⬆ Загрузить видео</h2>
+                <button class="modal-close" onclick="closeUploadModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-drop-zone" id="dropZone" onclick="document.getElementById('videoFile').click()">
+                    <div class="drop-icon">📁</div>
+                    <p class="drop-text">Нажмите или перетащите видеофайл сюда</p>
+                    <p class="drop-hint">MP4, WebM, OGG, MOV • Макс. 500MB</p>
+                    <input type="file" id="videoFile" accept="video/*" style="display:none" onchange="onFileSelected(this)">
+                </div>
+                <div class="file-selected" id="fileSelected" style="display:none;">
+                    <span class="file-name" id="fileName"></span>
+                    <button class="file-remove" onclick="removeFile()">✕</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Название видео <span class="required">*</span></label>
+                    <input type="text" id="uploadTitle" placeholder="Введите название видео" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="uploadDescription" placeholder="Опишите ваше видео..." maxlength="2000"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Автор</label>
+                    <input type="text" id="uploadAuthor" placeholder="Ваше имя (необязательно)" maxlength="50">
+                </div>
+
+                <div class="upload-progress" id="uploadProgress" style="display:none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">0%</span>
+                </div>
+
+                <button class="submit-btn" id="submitBtn" onclick="uploadVideo()">
+                    🚀 Опубликовать видео
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div class="notifications" id="notifications"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
